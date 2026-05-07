@@ -2,6 +2,13 @@
 
 Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to the target. You may assume each input has exactly one solution, and you cannot use the same element twice.
 
+This repository includes:
+- Two C++20 implementations: `TwoSumArray` and `TwoSumHashTable`
+- A CMake build configuration
+- An automated test executable registered with CTest
+- A GitHub Actions workflow that builds and runs the tests
+- A Docker image that compiles and executes the test suite in a reproducible environment
+
 ## Requirements
 
 - Use **C++20** as the implementation language.
@@ -31,6 +38,50 @@ Given an array of integers `nums` and an integer `target`, return the indices of
 - Add **Docker** support to:
     - build the C++ project in a reproducible environment,
     - run the test suite inside a container.
+
+## Project Layout
+
+```text
+.
+├── CMakeLists.txt
+├── Dockerfile
+├── docs/
+├── src/
+│   ├── main.cpp
+│   ├── twosum.cpp
+│   └── twosum.h
+└── tests/
+    └── twosum_tests.cpp
+```
+
+## Build And Run Locally
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+./build/twosum_app
+```
+
+## Run Tests Locally
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+Or rebuild and test in one flow:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+## Run Tests With Docker
+
+```bash
+docker build -t twosum-ci .
+docker run --rm twosum-ci
+```
 
 ## Detail about GitHub Actions
 ### Recommended CI workflow
@@ -83,3 +134,9 @@ jobs:
 - Keep test cases for normal input, negatives, duplicates, zero, and very small arrays.
 - If CTest is not used, replace the last command with the test executable path, such as `./build/two_sum_tests`.
 - A passing workflow confirms that both implementations compile and the full test suite succeeds on every update.
+
+## Notes About Expected Behavior
+
+- Both implementations return two indices whose values add to the target.
+- The returned index order may differ between implementations, so tests validate correctness instead of forcing one fixed ordering when multiple valid answers exist.
+- When no solution exists, the current implementation throws `std::invalid_argument`.

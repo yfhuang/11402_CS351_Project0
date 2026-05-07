@@ -1,5 +1,6 @@
 //TwoSumArray and TwoSumHashTable implementations
-#include <vector>
+#include "twosum.h"
+
 #include <unordered_map>
 #include <algorithm>
 #include <stdexcept>
@@ -27,7 +28,7 @@ vector<int> TwoSumArray(vector<int>& nums, int target) {
     throw invalid_argument("No two sum solution found");
 }
 
-vector<int> TwoSumArrayHashTable(vector<int>& nums, int target) {
+vector<int> TwoSumHashTable(vector<int>& nums, int target) {
     unordered_map<int, int> map;
     for (int i = 0; i < (int)nums.size(); i++) {
         int complement = target - nums[i];

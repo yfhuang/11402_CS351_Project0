@@ -1,47 +1,87 @@
 # TwoSum: Test Plan
 
 ## Overview
-This test plan covers unit tests for two implementations of the Two Sum algorithm: `TwoSumArray` and `TwoSumHashTable`.
+This test plan covers unit tests for both Two Sum implementations in this repository: `TwoSumArray` and `TwoSumHashTable`.
+
+The goal is to verify:
+- functional correctness for normal and boundary inputs,
+- consistent error handling when no solution exists,
+- compatibility with the repository build and CI pipeline.
+
+## Test Scope
+
+In scope:
+- algorithm correctness,
+- index validity,
+- duplicate handling,
+- zero and negative values,
+- small input sizes,
+- no-solution behavior.
+
+Out of scope:
+- formal benchmarking,
+- overflow stress testing near `int` limits,
+- randomized fuzz testing.
+
+## Test Strategy
+
+The automated tests use one shared suite and execute it against both implementations.
+
+Instead of checking one exact pair of indices in every case, the tests verify that:
+- exactly two indices are returned,
+- the indices are different and within bounds,
+- the referenced values add up to the target.
+
+This approach is important because more than one valid index pair may exist, and different algorithms may return different valid answers.
 
 ## Test Cases
 
 ### 1. Basic Functionality
-- **Test**: Find pair in sorted array
+- **Basic valid example**
     - Input: `[2, 7, 11, 15]`, target = `9`
-    - Expected: `[0, 1]` (indices of 2 and 7)
+    - Expected: a valid index pair referencing `2` and `7`
 
-- **Test**: Find pair with hash table
+- **Duplicate values**
     - Input: `[3, 3]`, target = `6`
-    - Expected: `[0, 1]`
+    - Expected: a valid index pair using the two different positions
 
 ### 2. Edge Cases
-- **Test**: No valid pair exists
+- **No valid pair exists**
     - Input: `[1, 2, 3]`, target = `10`
-    - Expected: `[-1, -1]` or empty result
+    - Expected: `std::invalid_argument`
 
-- **Test**: Empty array
+- **Empty array**
     - Input: `[]`, target = `5`
-    - Expected: `[-1, -1]` or empty result
+    - Expected: `std::invalid_argument`
 
-- **Test**: Array with one element
+- **Array with one element**
     - Input: `[5]`, target = `10`
-    - Expected: `[-1, -1]` or empty result
+    - Expected: `std::invalid_argument`
 
-### 3. Performance Cases
-- **Test**: Large array (1M elements)
-    - Verify hash table implementation outperforms array-based approach
-    - Expected: Hash table O(n), Array O(n²)
+### 3. Data Variations
+- **Negative values**
+    - Input: `[-1, -2, -3, 5, 6]`, target = `3`
+    - Expected: a valid index pair referencing `-3` and `6`
 
-### 4. Negative Numbers & Duplicates
-- **Test**: Negative target and values
-    - Input: `[-1, -2, -3, 5]`, target = `-5`
-    - Expected: `[0, 1]` (indices of -1 and -2)
+- **Zero included in the solution**
+    - Input: `[0, 4, 3, 0]`, target = `0`
+    - Expected: a valid index pair using the two zero values
 
-- **Test**: Multiple duplicate values
-    - Input: `[1, 1, 1, 1]`, target = `2`
-    - Expected: `[0, 1]`
+- **Smallest useful input**
+    - Input: `[1, 5]`, target = `6`
+    - Expected: a valid index pair covering both elements
 
-## Success Criteria
-- All test cases pass for both implementations
-- Hash table approach ≤ array approach runtime on large inputs
-- No memory leaks or exceptions on edge cases
+## Pass/Fail Criteria
+
+- All automated tests pass for both implementations.
+- The project builds successfully with CMake using the C++20 standard.
+- The same test executable can run locally, in GitHub Actions, and in Docker.
+
+## Traceability To Requirements
+
+- Basic valid example: satisfies the required normal-case test.
+- Negative values: satisfies the required negative-number test.
+- Duplicate values: satisfies the required duplicate-value test.
+- Zero included: satisfies the required zero-value test.
+- Small input: satisfies the required small-input-size test.
+- No-solution, empty, single-element: extend coverage for defensive behavior.
